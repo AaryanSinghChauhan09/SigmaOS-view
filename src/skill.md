@@ -1,11 +1,11 @@
 ---
 name: omaview
-description: Inspect a picture, video or music file and grab exact frames with Omaview, Omarchy's picture viewer and media player, without a display. Use when asked what's in a video (duration, codecs, tracks, languages, chapters), about a photo (dimensions, format, when and with what camera it was taken), for a still from a video at a time, or to open something for the user to look at.
+description: Inspect a picture, video or music file and grab exact frames with Omaview, SigmaOS's picture viewer and media player, without a display. Use when asked what's in a video (duration, codecs, tracks, languages, chapters), about a photo (dimensions, format, when and with what camera it was taken), for a still from a video at a time, or to open something for the user to look at.
 ---
 
 # Omaview
 
-Omaview is Omarchy's picture viewer and media player. Its commands below need no display; each takes `--json`, exits 0 on success and 1 on failure with the reason on stderr, and prints English whatever the desktop's language.
+Omaview is SigmaOS's picture viewer and media player. Its commands below need no display; each takes `--json`, exits 0 on success and 1 on failure with the reason on stderr, and prints English whatever the desktop's language.
 
 ## What's in a file
 

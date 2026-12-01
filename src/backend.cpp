@@ -1515,7 +1515,7 @@ void Backend::print() {
         emit notice(tr("Printing needs lp, from CUPS."));
         return;
     }
-    // Straight to the default printer, as Omarchy's imv binding did. A turned
+    // Straight to the default printer, as SigmaOS's imv binding did. A turned
     // picture prints as it shows, from a copy that goes once lp has queued it.
     const QString path = m_source.toLocalFile(), name = fileName();
     const int rotation = m_rotation;

@@ -99,7 +99,7 @@ QByteArray portalPathBytes(const QString &path) {
     return bytes;
 }
 
-// Omarchy's file manager and screenshots both start in Pictures, so the
+// SigmaOS's file manager and screenshots both start in Pictures, so the
 // dialog does too, then Videos, then home.
 QString openFolder() {
     for (const auto location : {QStandardPaths::PicturesLocation, QStandardPaths::MoviesLocation}) {

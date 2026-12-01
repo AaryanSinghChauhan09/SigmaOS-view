@@ -1,18 +1,18 @@
 # Omaview
 
-Omaview is Omarchy's picture viewer and media player, Media Viewer in the launcher. Its one job is showing what someone opened: double-click a photo, a video or a song in the file manager, or `omaview IMG_2041.jpg` in a terminal, and look at it, with the keyboard doing everything a person reaches for while looking — next, zoom, turn, pause, seek, louder, subtitles, fullscreen — and nothing else on screen while they are not. It replaces two defaults at once: imv for pictures and mpv for video. It is not a photo library, not a streaming client, not an editor, and every feature has to justify itself against "would someone who just opened this file reach for this?"
+Omaview is SigmaOS's picture viewer and media player, Media Viewer in the launcher. Its one job is showing what someone opened: double-click a photo, a video or a song in the file manager, or `omaview IMG_2041.jpg` in a terminal, and look at it, with the keyboard doing everything a person reaches for while looking — next, zoom, turn, pause, seek, louder, subtitles, fullscreen — and nothing else on screen while they are not. It replaces two defaults at once: imv for pictures and mpv for video. It is not a photo library, not a streaming client, not an editor, and every feature has to justify itself against "would someone who just opened this file reach for this?"
 
 It began as Omaplay, a video player, and became Omaview when it took on pictures: a phone's camera folder is photos and clips side by side, and stepping through it shouldn't mean two apps with two sets of keys.
 
-It is built the way Omarchy's own apps are (Omacut, Monologue, Hype, Signed, Collage, Lore): C++ and Qt Quick, one window, keyboard first, following the Omarchy theme and language live, built with CMake into a static core library shared by the app and the tests, and installed as an Arch package so it is in the launcher.
+It is built the way SigmaOS's own apps are (Omacut, Monologue, Hype, Signed, Collage, Lore): C++ and Qt Quick, one window, keyboard first, following the SigmaOS theme and language live, built with CMake into a static core library shared by the app and the tests, and installed as an Arch package so it is in the launcher.
 
 ## Why replace imv as the default
 
-imv is fast and small, and like mpv a poor default for someone who did not choose it: a window with no visible way to do anything, its keys its own, blind to the theme and the language, configured in a text file. Omarchy's own config gave it the bindings people asked for — print (Ctrl+P), move to the Trash (Ctrl+X, Ctrl+Shift+X), rotate (Ctrl+R), edit in Omasnap (Ctrl+E) — and Omaview has each of those as a key of its own, with one change: turning a picture turns what's shown, not the file (see *Decisions*). Pictures and videos in one window also means one set of keys for both and a folder of photos and clips stepped through as one.
+imv is fast and small, and like mpv a poor default for someone who did not choose it: a window with no visible way to do anything, its keys its own, blind to the theme and the language, configured in a text file. SigmaOS's own config gave it the bindings people asked for — print (Ctrl+P), move to the Trash (Ctrl+X, Ctrl+Shift+X), rotate (Ctrl+R), edit in Omasnap (Ctrl+E) — and Omaview has each of those as a key of its own, with one change: turning a picture turns what's shown, not the file (see *Decisions*). Pictures and videos in one window also means one set of keys for both and a folder of photos and clips stepped through as one.
 
 ## Why replace mpv as the default
 
-mpv is a superb engine and a poor default for someone who did not choose it. Opened from a file manager, it is a black window with no visible way to do anything: the on-screen controller appears only on hover, in mpv's own look, its keys are its own (`9` and `0` for volume, `j` for subtitles), it ignores the Omarchy theme and language, and its configuration is a text file. People who know mpv love it, and Omarchy keeps it installed for them and for the jobs it does well behind the scenes: the webcam overlay in screen recording, the yt-dlp host, the low-battery sound. What changes is only which app a video opens in.
+mpv is a superb engine and a poor default for someone who did not choose it. Opened from a file manager, it is a black window with no visible way to do anything: the on-screen controller appears only on hover, in mpv's own look, its keys are its own (`9` and `0` for volume, `j` for subtitles), it ignores the SigmaOS theme and language, and its configuration is a text file. People who know mpv love it, and SigmaOS keeps it installed for them and for the jobs it does well behind the scenes: the webcam overlay in screen recording, the yt-dlp host, the low-battery sound. What changes is only which app a video opens in.
 
 ## The engine: ffmpeg, through Qt
 
@@ -35,14 +35,14 @@ A picture never starts the video engine. The backend reads its header in a worke
 - **Animated** GIF and WebP play; **Space** pauses them.
 - What's see-through shows over a dark checkerboard, so a black logo doesn't vanish into the letterbox.
 - **I** shows the format, dimensions and megapixels, size, frames, and what the camera wrote: when it was taken, the camera, the lens, and the exposure (shutter, aperture, ISO, focal length as 35 mm).
-- **Ctrl+C** copies it as it shows, turned, as PNG through `wl-copy`. **Ctrl+P** prints it to the default printer through `lp`, as Omarchy's imv binding did. **E** opens it in Omasnap, and a picture changed on disk while it's shown, as an editor saves it, is shown again once the writing settles.
-- **Delete** moves the file shown, picture or video, to the Trash (the freedesktop one, through Qt) and shows the next; **Ctrl+Z** puts it back where it was. It doesn't ask first: the Trash and Ctrl+Z are the safety, as Omarchy's imv binding had it.
+- **Ctrl+C** copies it as it shows, turned, as PNG through `wl-copy`. **Ctrl+P** prints it to the default printer through `lp`, as SigmaOS's imv binding did. **E** opens it in Omasnap, and a picture changed on disk while it's shown, as an editor saves it, is shown again once the writing settles.
+- **Delete** moves the file shown, picture or video, to the Trash (the freedesktop one, through Qt) and shows the next; **Ctrl+Z** puts it back where it was. It doesn't ask first: the Trash and Ctrl+Z are the safety, as SigmaOS's imv binding had it.
 - The window opens at the first picture's shape, as large as fits in 80% of the screen and never larger than the picture, and keeps its size as the next file comes. Started with a picture, the window stays hidden until the picture has decoded and then opens once at its size, so it never draws empty, then the picture, then resizes; started with a local video or song, ffprobe measures it first (turned by its display matrix) and the window opens at its shape the same way. A window the compositor has already sized, as a tiling one does, is never asked to change, since it would shrink and snap back.
 - No idle inhibitor and no MPRIS for a picture: Omaview registers as a player only once a video or song has played, so a photo never takes the media keys from Spotify.
 
 ## The design: bare
 
-Four directions were drawn (`plans/mockups/`, HTML source and 2880×1800 renders): overlay controls that fade in over the picture, Omarchy chrome framing it, a folder shelf beside it, and bare. David picked **direction 3, bare** (`3-bare.png`), with **Tab revealing direction 1's overlay** (`1-overlay.png`). It since starts with the controls up instead, and Tab puts them away for the bare window:
+Four directions were drawn (`plans/mockups/`, HTML source and 2880×1800 renders): overlay controls that fade in over the picture, SigmaOS chrome framing it, a folder shelf beside it, and bare. David picked **direction 3, bare** (`3-bare.png`), with **Tab revealing direction 1's overlay** (`1-overlay.png`). It since starts with the controls up instead, and Tab puts them away for the bare window:
 
 - **A thin accent progress line** along the bottom edge, three pixels, the only thing always on screen.
 - **The corner** shows for two seconds whenever a file opens or something changes (playing or paused, a seek, the volume, the speed, a picture's zoom or turn): the play state, the time or a picture's place in its folder and zoom, and the file name. A paused video keeps it. In the middle, for two seconds, the volume and the speed show their level, since a level is hard to judge by ear or eye alone, and what came of something asked for shows too: a frame saved or copied, a picture copied or printed, or why one of those, a trash, the file dialog or a subtitle file failed. Nothing else speaks up: no notice for a subtitle, track or chapter, and nothing when resuming or at the end of a file.
@@ -59,7 +59,7 @@ The letterbox around the picture is black whatever the theme, as every player's 
 
 - `omaview` with no file opens an empty window that shows only a large play button. Clicking anywhere in it opens the file picker, and dropping a file or pressing Ctrl+O works too. `omaview open <files…>` (and bare `omaview <files…>`, which launchers use) shows or plays the first, in one window.
 - **Ctrl+O** opens files through the portal picker. **Drop** files onto the window to play them.
-- Files only: a URL is a stream, which stays with mpv and Omarchy's yt-dlp host. Omaview drops one given to it.
+- Files only: a URL is a stream, which stays with mpv and SigmaOS's yt-dlp host. Omaview drops one given to it.
 - A folder (`omaview ~/Pictures`) is its files, in natural order: its pictures and videos when it has more pictures than songs, otherwise its songs and videos, so an album's cover isn't a track. It opens as the grid, on its first file, which waits paused behind it until a tile is picked.
 - The window opens at the video's aspect ratio, as large as fits in 80% of the monitor, and never larger than the video at 1:1 unless the video is small. A song opens a smaller square window.
 - **The playlist.** Several files given at once (a selection opened from the file manager, or `omaview a.mkv b.mkv`) are the playlist, in the order given. A single file brings its folder: the other files beside it, in natural order (`2` before `10`). Videos go with everything, but songs and pictures never mix: a photo's folder brings its pictures and clips but not the voice memos, and a song's brings its songs but not `cover.jpg`. **N** and **P** step through it. When a file ends, Omaview stops on its last frame (`VideoOutput.endOfStreamPolicy: KeepLastFrame`) and Enter plays the next one; it never starts the next one by itself, because a folder of unrelated videos is not a series.
@@ -72,7 +72,7 @@ The letterbox around the picture is black whatever the theme, as every player's 
 - **[** and **]** change speed in steps of 0.25×, from 0.25× to 4×, with pitch kept; **Backspace** resets to 1×.
 - **↑/↓** change volume by 5%, **M** mutes. Volume is remembered.
 - **F** toggles fullscreen and **Esc** leaves it. In fullscreen the pointer hides when still.
-- **C** cycles subtitles (off, then each track, then each sidecar file) and **A** cycles audio tracks. Each is named by its language and title, never "Track 2" unless the file names nothing. Bitmap subtitle tracks (PGS, VobSub) are listed in the info card as not supported and skipped by C, rather than crashing Qt's text-only subtitle path. Subtitles draw at the bottom of the picture, in the window's font, on a translucent band, at a size proportional to the picture's height. A track in the user's Omarchy language is chosen first for audio; subtitles start off unless the only audio is in another language and a subtitle track matches theirs.
+- **C** cycles subtitles (off, then each track, then each sidecar file) and **A** cycles audio tracks. Each is named by its language and title, never "Track 2" unless the file names nothing. Bitmap subtitle tracks (PGS, VobSub) are listed in the info card as not supported and skipped by C, rather than crashing Qt's text-only subtitle path. Subtitles draw at the bottom of the picture, in the window's font, on a translucent band, at a size proportional to the picture's height. A track in the user's SigmaOS language is chosen first for audio; subtitles start off unless the only audio is in another language and a subtitle track matches theirs.
 - **I** shows a card with what `ffprobe` knows: container, every stream with its codec, resolution, frame rate, bitrate and language, and the chapters. Whether Qt chose a hardware decoder is not something it reports, so the card does not claim either way.
 - Chapters, when the file has them, are ticks on the timeline, the current one is named while seeking, and **Page Up/Page Down** jump between them.
 
@@ -92,9 +92,9 @@ The letterbox around the picture is black whatever the theme, as every player's 
 
 ### Behaving like a player on the desktop
 
-- **Media keys and `playerctl`.** Each window is an MPRIS player on the session bus (`org.mpris.MediaPlayer2.omaview.instance<pid>`, as the specification asks of apps with several instances), so the keyboard's play, pause, next and previous keys, Omarchy's media bindings, and the bar's now-playing all work, as `mpv-mpris` gives mpv today.
-- **The screen stays on while a video plays.** While playing a video (not a song), Omaview holds a Wayland idle inhibitor (`zwp_idle_inhibit_manager_v1`) on its window's surface, and destroys it on pause, end or close. Hyprland applies it, and Omarchy's shell idle monitor respects inhibitors, so the screensaver and lock wait exactly while something is being watched, rather than for as long as the window has focus, which is what a window rule could give.
-- **One window per launch.** Opening another file from the file manager opens another window, as every Omarchy app does. The app id is `omaview`, and Omarchy floats it centred with a rule of its own rather than mpv's, whose fixed size would fight Omaview sizing its window to the video.
+- **Media keys and `playerctl`.** Each window is an MPRIS player on the session bus (`org.mpris.MediaPlayer2.omaview.instance<pid>`, as the specification asks of apps with several instances), so the keyboard's play, pause, next and previous keys, SigmaOS's media bindings, and the bar's now-playing all work, as `mpv-mpris` gives mpv today.
+- **The screen stays on while a video plays.** While playing a video (not a song), Omaview holds a Wayland idle inhibitor (`zwp_idle_inhibit_manager_v1`) on its window's surface, and destroys it on pause, end or close. Hyprland applies it, and SigmaOS's shell idle monitor respects inhibitors, so the screensaver and lock wait exactly while something is being watched, rather than for as long as the window has focus, which is what a window rule could give.
+- **One window per launch.** Opening another file from the file manager opens another window, as every SigmaOS app does. The app id is `omaview`, and SigmaOS floats it centred with a rule of its own rather than mpv's, whose fixed size would fight Omaview sizing its window to the video.
 
 ## Shortcuts
 
@@ -160,15 +160,15 @@ The GUI is `omaview open [files…]`. These need no display, take `--json`, and 
 
 Anything more (converting, cutting, extracting audio) is ffmpeg's, which agents already know.
 
-## Omarchy conventions
+## SigmaOS conventions
 
-All of the skill's conventions apply: the whole theme palette live through `Theme`, light themes included, though the picture's surround stays black whatever the theme, as every player's does; Hyprland's rounding as `theme.radius`; every string through `qsTr`, with `src/i18n/<code>.json` for Omarchy's 50 languages and right-to-left layout under the mirrored root, except the timeline, which runs left to right in every language as time does; portal dialogs only; `?` for the overlay; and problems reported in the window: a file ffmpeg cannot open, a codec without a decoder, a missing `ffprobe`, each says so in plain words rather than showing a black picture.
+All of the skill's conventions apply: the whole theme palette live through `Theme`, light themes included, though the picture's surround stays black whatever the theme, as every player's does; Hyprland's rounding as `theme.radius`; every string through `qsTr`, with `src/i18n/<code>.json` for SigmaOS's 50 languages and right-to-left layout under the mirrored root, except the timeline, which runs left to right in every language as time does; portal dialogs only; `?` for the overlay; and problems reported in the window: a file ffmpeg cannot open, a codec without a decoder, a missing `ffprobe`, each says so in plain words rather than showing a black picture.
 
 ## Testing
 
 `bin/test` builds and runs the Qt Test binaries offscreen and the command line's Python tests against the built binary. It covers: probing generated fixtures (streams, languages, chapters); frame extraction at an exact time against expected pixels; the scrub strip and its cache invalidation when the file changes; sidecar discovery and conversion; the playlist's natural order and which files count as playable; resume positions (the five-minute and last-5% rules, keys by size and time, atomic writes); track choice by language; the catalogs; the CLI's exit codes and JSON; and the real `Main.qml` driven with keys against a fake player, failing on any QML warning.
 
-The offscreen platform proves layout and behaviour, not decoding: hardware decoding, audio output, A/V sync, MPRIS with real media keys, the idle inhibitor, fullscreen, and how the picture looks on a real compositor are proved on a worker built from the Omarchy ISO, never on the coordinator's desktop.
+The offscreen platform proves layout and behaviour, not decoding: hardware decoding, audio output, A/V sync, MPRIS with real media keys, the idle inhibitor, fullscreen, and how the picture looks on a real compositor are proved on a worker built from the SigmaOS ISO, never on the coordinator's desktop.
 
 ## Order of work
 
@@ -176,19 +176,19 @@ The offscreen platform proves layout and behaviour, not decoding: hardware decod
 2. **Know the file**: probe, chapters, track names and choice, sidecar subtitles, the info card, the scrub strip.
 3. **Live on the desktop**: MPRIS, the inhibit, resume, the folder playlist, copy and save frame, Trim in Omacut.
 4. **Agents**: the CLI and its skill.
-5. **Ship**: translations, README with a screenshot from the offscreen harness, icon, a `v0.1.0` release, and the package in `omacom/omarchy-pkgs`.
+5. **Ship**: translations, README with a screenshot from the offscreen harness, icon, a `v0.1.0` release, and the package in `omacom/sigmaos-pkgs`.
 
-## Making it Omarchy's default viewer and player
+## Making it SigmaOS's default viewer and player
 
-Only after the package is published in `omarchy-pkgs`, as one Omarchy pull request, English only:
+Only after the package is published in `sigmaos-pkgs`, as one SigmaOS pull request, English only:
 
-- `install/omarchy-base.packages` gains `omaview` and `kimageformats`; `mpv` and `mpv-mpris` stay (the webcam overlay, the yt-dlp host, the battery sound use mpv). `imv` goes, once nothing in Omarchy calls it: `bin/omarchy-plymouth-preview` opens its preview with `imv -f`, which becomes `omaview` (F for fullscreen).
-- `default/applications/mimeapps.list`: the image types that name `imv.desktop` and the video types that name `mpv.desktop` name `omaview.desktop`. Audio is a separate, later change: Omarchy ships no audio defaults today, and taking them over is its own decision.
-- `applications/imv.desktop` ("Image Viewer") and `applications/mpv.desktop` ("Media Player"), Omarchy's own overrides, go, so the launcher has one Media Viewer rather than three entries for two jobs. mpv's packaged entry is hidden with `NoDisplay` rather than removed, since mpv stays installed.
+- `install/sigmaos-base.packages` gains `omaview` and `kimageformats`; `mpv` and `mpv-mpris` stay (the webcam overlay, the yt-dlp host, the battery sound use mpv). `imv` goes, once nothing in SigmaOS calls it: `bin/sigmaos-plymouth-preview` opens its preview with `imv -f`, which becomes `omaview` (F for fullscreen).
+- `default/applications/mimeapps.list`: the image types that name `imv.desktop` and the video types that name `mpv.desktop` name `omaview.desktop`. Audio is a separate, later change: SigmaOS ships no audio defaults today, and taking them over is its own decision.
+- `applications/imv.desktop` ("Image Viewer") and `applications/mpv.desktop` ("Media Player"), SigmaOS's own overrides, go, so the launcher has one Media Viewer rather than three entries for two jobs. mpv's packaged entry is hidden with `NoDisplay` rather than removed, since mpv stays installed.
 - `config/imv/config` goes with imv; its bindings are Omaview's keys (Ctrl+P, Delete, E), except rotating the file.
 - `default/hypr/apps/system.lua` floats `imv` and `mpv`; `omaview` floats and centres with a rule of its own, without a fixed size, since it sizes itself to the picture.
 - `manual/22-guis.md` gains an Omaview section.
-- A migration installs `omaview` and changes only what Omarchy itself shipped: Omarchy's own `mimeapps.list` changes in the same pull request, and a user's `~/.config/mimeapps.list` is left alone, because an `imv.desktop` or `mpv.desktop` line there cannot be told apart from someone who chose them on purpose.
+- A migration installs `omaview` and changes only what SigmaOS itself shipped: SigmaOS's own `mimeapps.list` changes in the same pull request, and a user's `~/.config/mimeapps.list` is left alone, because an `imv.desktop` or `mpv.desktop` line there cannot be told apart from someone who chose them on purpose.
 - `share/omaview.desktop` uses `Exec=omaview open %F` and lists the image, video and audio types, so Omaview appears under "Open with" for every one.
 
 ## Decisions taken without asking
@@ -196,11 +196,11 @@ Only after the package is published in `omarchy-pkgs`, as one Omarchy pull reque
 David was away while this was built, so these were decided rather than asked, and are easy to revisit:
 
 - **The name.** It was planned as Showtime, but Arch's `extra` already has GNOME's Showtime, which owns `/usr/bin/showtime`, and the AUR and sox claim the other obvious names (`play` is sox's). David named it `omaplay`, after `omacut` and `omawrite`, and then `omaview` when it took on pictures, for the package, the binary, the app id, the `.desktop` file and the icon, with **Media Viewer** as its name in the launcher, as Omawrite is Write. Nothing had shipped as `omaplay`, so nothing migrates.
-- **Turning a picture doesn't change the file.** Omarchy's imv binding rotated the file with `mogrify`, which re-encodes a JPEG and loses quality each time, and every Omarchy app leaves the user's originals alone. EXIF orientation already turns most sideways phone photos upright on its own. Changing a picture is an editor's job, and E hands it to Omasnap.
+- **Turning a picture doesn't change the file.** SigmaOS's imv binding rotated the file with `mogrify`, which re-encodes a JPEG and loses quality each time, and every SigmaOS app leaves the user's originals alone. EXIF orientation already turns most sideways phone photos upright on its own. Changing a picture is an editor's job, and E hands it to Omasnap.
 - **Delete doesn't ask.** The Trash is recoverable, and Ctrl+Z brings the file straight back.
 - **The arrows mean what fits.** Stepping through photos with the arrows is what every image viewer does, and seeking with them what every video player does; a folder of both gets both, with N/P stepping either way.
 - **Songs and pictures don't mix in a folder**, so an album's cover isn't a track and a camera folder's voice memos aren't pictures.
-- **mpv stays installed.** Omarchy uses it for the webcam overlay, the yt-dlp host and the battery sound, and people who chose it keep it.
+- **mpv stays installed.** SigmaOS uses it for the webcam overlay, the yt-dlp host and the battery sound, and people who chose it keep it.
 - **Omaview starts with the controls up**, and Tab's choice holds from file to file but isn't saved.
 - **Resume is on by default**, past five minutes, with a one-key way out (Home).
 - **The next file in the folder is offered, never started.**

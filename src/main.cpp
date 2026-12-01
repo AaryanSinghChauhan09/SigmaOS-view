@@ -1,4 +1,4 @@
-// Omaview — Omarchy's picture viewer and media player, Media Viewer in the launcher: open a picture, a video
+// Omaview — SigmaOS's picture viewer and media player, Media Viewer in the launcher: open a picture, a video
 // or a song and look at it, from the keyboard, with nothing on screen but the picture.
 
 #include <QDir>
@@ -51,7 +51,7 @@ int main(int argc, char *argv[]) {
     QQuickStyle::setStyle("Material");
 
     // Installed before anything is translated, and every qsTr() binding is
-    // re-evaluated when the Omarchy language changes.
+    // re-evaluated when the SigmaOS language changes.
     Translator translator;
     app.installTranslator(&translator);
 

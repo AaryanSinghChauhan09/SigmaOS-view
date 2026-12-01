@@ -408,7 +408,7 @@ ApplicationWindow {
     Shortcut { sequence: "Ctrl+P"; enabled: win.picture; onActivated: backend.print() }
     Shortcut { sequence: "E"; enabled: backend.canEdit; onActivated: backend.edit() }
     // Recoverable from the Trash, and with Ctrl+Z, so it doesn't ask first,
-    // as Omarchy's imv binding didn't.
+    // as SigmaOS's imv binding didn't.
     Shortcut {
         sequence: "Del"
         enabled: backend.hasMedia

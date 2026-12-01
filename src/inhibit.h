@@ -10,7 +10,7 @@ struct zwp_idle_inhibit_manager_v1;
 struct zwp_idle_inhibitor_v1;
 
 // Keeps the screen on while a video plays, with a Wayland idle inhibitor on
-// the window's own surface: Hyprland applies it, and Omarchy's idle monitor
+// the window's own surface: Hyprland applies it, and SigmaOS's idle monitor
 // respects inhibitors. Does nothing off Wayland or without the protocol.
 class IdleInhibitor : public QObject {
     Q_OBJECT

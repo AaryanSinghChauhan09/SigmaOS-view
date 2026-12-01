@@ -152,7 +152,7 @@ public:
     double previewInterval() const { return m_previewLayout.interval; }
     QStringList playlist() const { return m_playlist; }
 
-    // The Omarchy language, for choosing audio and subtitle tracks.
+    // The SigmaOS language, for choosing audio and subtitle tracks.
     void setLanguage(const QString &language);
 
     // Paths or URLs as a command line gives them: several are the playlist,
