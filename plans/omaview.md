@@ -176,7 +176,7 @@ The offscreen platform proves layout and behaviour, not decoding: hardware decod
 2. **Know the file**: probe, chapters, track names and choice, sidecar subtitles, the info card, the scrub strip.
 3. **Live on the desktop**: MPRIS, the inhibit, resume, the folder playlist, copy and save frame, Trim in Omacut.
 4. **Agents**: the CLI and its skill.
-5. **Ship**: translations, README with a screenshot from the offscreen harness, icon, a `v0.1.0` release, and the package in `omacom/sigmaos-pkgs`.
+5. **Ship**: translations, README with a screenshot from the offscreen harness, icon, a `v0.1.0` release, and the package in `omacom/omarchy-pkgs`.
 
 ## Making it SigmaOS's default viewer and player
 
