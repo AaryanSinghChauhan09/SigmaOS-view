@@ -1,6 +1,6 @@
 ---
 name: sigmaos-view-maintenance
-description: Maintain SigmaOS-view (sigmaos): Maintain SigmaOS-view implementation, tests, security, and SigmaOS fleet parity.
+description: "Maintain SigmaOS-view (sigmaos): Maintain SigmaOS-view implementation, tests, security, and SigmaOS fleet parity."
 ---
 
 # SigmaOS-view Maintenance & Parity Skill
