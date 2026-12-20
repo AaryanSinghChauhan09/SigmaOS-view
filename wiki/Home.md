@@ -1,6 +1,6 @@
 # SigmaOS-view
 
-SigmaOS -view component.
+> Forked from SigmaOS/omaview (MIT). See `SIGMAOS_FORK.md`.
 
 ## Overview
 
