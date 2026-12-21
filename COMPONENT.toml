@@ -1,6 +1,6 @@
 [component]
 name = "sigmaos-view"
-description = "SigmaOS omaview component (upstream: omacom/omaview)"
+description = "Picture viewer and media player for SigmaOS — photos, video, and audio with folder navigation"
 id = "sigmaos-view"
 kind = "component"
 license = "GPL-3.0-or-later"

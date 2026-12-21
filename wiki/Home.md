@@ -1,7 +1,5 @@
 # SigmaOS-view
 
-> Forked from SigmaOS/omaview (MIT). See `SIGMAOS_FORK.md`.
-
 ## Overview
 
 `SigmaOS-view` is a SigmaOS component repository. It follows the fleet-wide
