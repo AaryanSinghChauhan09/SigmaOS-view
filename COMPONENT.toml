@@ -1,6 +1,6 @@
 [component]
 name = "sigmaos-view"
-description = "> Forked from SigmaOS/omaview (MIT). See `SIGMAOS_FORK.md`"
+description = "SigmaOS omaview component (upstream: omacom/omaview)"
 id = "sigmaos-view"
 kind = "component"
 license = "GPL-3.0-or-later"
