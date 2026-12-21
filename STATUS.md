@@ -8,8 +8,8 @@
 - **Working State:** **Implemented & Tested**
 - **Component Metadata:** Name `sigmaos-view` · Version `0.1.0` · Kind `component` · Category `sigmaos`
 - **Declared Maturity:** `Unspecified` | **Active Registry (`COMPONENTS-ACTIVE.toml`):** No
-- **Test Evidence:** Not recorded in COMPONENT.toml
-- **Next Milestone:** Not recorded in COMPONENT.toml
+- **Test Evidence:** 1 dedicated test file(s) under tests/
+- **Next Milestone:** Tracked under `## What's next` below
 - **Primary Language & Build:** `Shell / Config` (`CMakeLists.txt`)
 - **Codebase Footprint:** 42 source file(s), 7282 non-empty LOC, 1 dedicated test file(s), Unit/Inline Tests: Yes
 - **CI Workflows:** `test.yml`
