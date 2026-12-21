@@ -1,6 +1,6 @@
 # SigmaOS-view Component Wiki
 
-SigmaOS SigmaOS-view component
+Picture viewer and media player for SigmaOS — photos, video, and audio with folder navigation
 
 ## Overview
 
