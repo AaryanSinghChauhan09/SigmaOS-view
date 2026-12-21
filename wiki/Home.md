@@ -2,7 +2,7 @@
 
 ## Overview
 
-`SigmaOS-view` is a SigmaOS component repository. It follows the fleet-wide
+`SigmaOS-view` — Picture viewer and media player for SigmaOS — photos, video, and audio with folder navigation. It follows the fleet-wide
 engineering principles: single responsibility, fail-fast errors, secure
 defaults, AAA-tested code, and SigmaOS identity only.
 
