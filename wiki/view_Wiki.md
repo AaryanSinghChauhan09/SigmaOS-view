@@ -6,7 +6,7 @@ Picture viewer and media player for SigmaOS — photos, video, and audio with fo
 
 SigmaOS-view is a SigmaOS component. **Kind:** component · **Category:** sigmaos
 
-**Provides:** (none declared)
+**Provides:** `sigmaos-view`
 
 **Depends on:** (none)
 
