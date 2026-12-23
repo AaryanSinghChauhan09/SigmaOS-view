@@ -116,7 +116,7 @@ Omaview speaks the language picked under SigmaOS's Setup > Language, follows the
 
 ## License
 
-MIT.
+GPL-3.0-or-later.
 ## Documentation
 
 Wiki documentation is available in the SigmaOS Wiki Staging repository:
