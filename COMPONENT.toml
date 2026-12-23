@@ -1,5 +1,5 @@
 [component]
-name = "sigmaos-view"
+name = "SigmaOS-view"
 description = "Picture viewer and media player for SigmaOS — photos, video, and audio with folder navigation"
 id = "sigmaos-view"
 kind = "component"
