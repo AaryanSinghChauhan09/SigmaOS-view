@@ -9,10 +9,10 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 - **Component:** SigmaOS-view
 - **Description:** Picture viewer and media player for SigmaOS — photos, video, and audio with folder navigation
 - **Implementation:** 1 shell script(s), ~79 LOC
-- **Language:** shell · **Maturity:** implemented
+- **Language:** shell · **Maturity:** Implemented
 - **Tests:** `tests/` present · **CI workflows:** 1
 - **Last commit:** docs: align README license with GPL-3.0-or-later LICENSE (2026-12-23)
-- **Working tree:** clean
+- **Working tree:** 1 uncommitted change(s)
 
 ## Connection status
 
@@ -25,7 +25,7 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 
 ## What's next
 
-- **Declared maturity:** `implemented`
+- **Declared maturity:** `Implemented`
 - Harden edge cases, extend differential tests against the reference behavior, and wire the component into the ISO image / dependent suites.
 - Agent entry points: `AGENTS.md` (rules), `STATUS.md` (current state + fleet connections), `COMPONENT.toml` (contract), `wiki/` (full docs).
 
